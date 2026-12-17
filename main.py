@@ -24,6 +24,11 @@ def self_check(line: str) -> None:
     assert 1 <= len(line) <= 280, f"entry must be 1-280 chars, got {len(line)}"
     assert line == line.strip(), "entry must not have leading/trailing whitespace"
     assert "  " not in line, "entry must not contain double spaces"
+    assert "\t" not in line, "entry must not contain tabs"
+    assert line.isprintable(), "entry must contain only printable characters"
+    # Guard against a truncated or placeholder line slipping through: a real
+    # one-line excuse needs enough words to state a claim and its turn.
+    assert len(line.split()) >= 5, "entry is too short to be a full excuse"
     assert line[-1] in ".!?", "entry should end with sentence punctuation"
 
 
